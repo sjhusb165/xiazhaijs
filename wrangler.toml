@@ -1,0 +1,16 @@
+# ============================================================
+#  Cloudflare Worker 配置（放在仓库根目录，文件名必须是 wrangler.toml）
+# ============================================================
+
+name = "dl"                  # Worker 的名字，决定地址 https://dl.<子域>.workers.dev
+main = "worker.js"           # 代码文件（就在仓库根目录）
+compatibility_date = "2026-12-16"
+
+# ---- 绑定 R2 存储桶：变量名必须叫 BUCKET，和代码里的 env.BUCKET 对应 ----
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "你的桶名"      # ★ 换成你真实的桶名（R2 页面列表里那一列）
+
+# ---- 可选：口令。取消下面注释就会开启；建议用 Secrets 而不是明文 ----
+# [vars]
+# TOKEN = "换成一串别人猜不到的口令"
